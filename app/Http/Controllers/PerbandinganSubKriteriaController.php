@@ -114,6 +114,44 @@ class PerbandinganSubKriteriaController extends Controller
     public function getMatriksPerbandinganSubKriteriaHTML($id)
     {
         // dapatkan perbandingan sub kriteria berdasarkan kriteria_id
+        // Mengambil data sub_kriteria berdasarkan kriteria_id
+        $sub_kriteria = SubKriteria::where('kriteria_id', $id)->get();
+
+        // Mengambil data perbandingan_sub_kriteria berdasarkan kriteria_id
+        $perbandingan_sub_kriteria = PerbandinganSubKriteria::where('kriteria_id', $id)->get()
+            ->keyBy(function($item) {
+                return $item->sub_kriteria_id1 . '-' . $item->sub_kriteria_id2;
+            });
+
+        // Membentuk array matriks dengan nama sub_kriteria sebagai header baris dan kolom
+        $matrix = [];
+        foreach ($sub_kriteria as $row) {
+            $matrix[$row->nama] = []; // Nama sebagai baris
+            foreach ($sub_kriteria as $col) {
+                // Mencari nilai berdasarkan kombinasi id sub_kriteria
+                $key = $row->id . '-' . $col->id;
+                $matrix[$row->nama][$col->nama] = $perbandingan_sub_kriteria[$key]->nilai ?? 0;
+            }
+        }
+
+        // Menghitung jumlah per kolom
+        $column_sums = [];
+        foreach ($sub_kriteria as $col) {
+            $sum = 0;
+            foreach ($sub_kriteria as $row) {
+                $sum += $matrix[$row->nama][$col->nama];
+            }
+            $column_sums[$col->nama] = $sum;
+        }
+
+        $html = view('admin.perbandingan-sub-kriteria.matriks_perbandingan_subkriteria', compact('sub_kriteria', 'matrix', 'column_sums'))->render();
+        return response()->json(['html' => $html]);
+    }
+
+
+    public function getMatriksNilaiSubKriteriaHTML($id)
+    {
+        // dapatkan perbandingan sub kriteria berdasarkan kriteria_id
         // untuk judul tabel
         // Mengambil data sub_kriteria berdasarkan kriteria_id
         $sub_kriteria = SubKriteria::where('kriteria_id', $id)->get();
@@ -123,6 +161,7 @@ class PerbandinganSubKriteriaController extends Controller
             ->keyBy(function($item) {
                 return $item->sub_kriteria_id1 . '-' . $item->sub_kriteria_id2;
             });
+            
 
         // Membentuk array matriks dengan nama sub_kriteria sebagai header baris dan kolom
         $matrix = [];
@@ -145,17 +184,43 @@ class PerbandinganSubKriteriaController extends Controller
             $column_sums[$col->nama] = $sum;
         }
 
-        $html = view('admin.perbandingan-sub-kriteria.matriks_perbandingan_subkriteria', compact('sub_kriteria', 'matrix', 'column_sums'))->render();
-        return response()->json(['html' => $html]);
-    }
-    
+        // Membentuk matriks normalisasi
+        $normalized_matrix = [];
+        $row_sums = [];
+        $priorities = [];
+        foreach ($sub_kriteria as $row) {
+            $normalized_matrix[$row->nama] = [];
+            $row_sum = 0;
 
-    public function getMatriksNilaiSubKriteriaHTML($id)
-    {
-        $nilaiSubKriteria = $this->generateNormalizedMatrix($id); // Misalnya, ini method untuk normalisasi
-        $html = view('admin.subkriteria.matriks_nilai_subkriteria', compact('nilaiSubKriteria'))->render();
+            foreach ($sub_kriteria as $col) {
+                $normalized_value = $matrix[$row->nama][$col->nama] / ($column_sums[$col->nama] ?: 1);
+                $normalized_matrix[$row->nama][$col->nama] = number_format($normalized_value, 3);
+                $row_sum += $normalized_value;
+            }
+
+            $row_sums[$row->nama] = number_format($row_sum, 3);
+            $priorities[$row->nama] = number_format($row_sum / count($sub_kriteria), 3);
+        }
+
+        // Menghitung nilai maksimal dari kolom prioritas
+        $max_priority = max($priorities);
+
+        // Menghitung Prioritas Sub Kriteria
+        $priority_sub_criteria = [];
+        foreach ($priorities as $name => $priority) {
+            $priority_sub_criteria[$name] = number_format($priority / $max_priority, 3);
+        }
+
+        $html = view('admin.perbandingan-sub-kriteria.matriks_nilai_subkriteria', compact(
+            'matrix', 'sub_kriteria', 'column_sums', 'normalized_matrix', 
+            'row_sums', 'priorities', 'priority_sub_criteria')
+        )->render();
+        
         return response()->json(['html' => $html]);
     }
+
+
+
 
     public function getMatriksPenjumlahanSetiapBarisHTML($id)
     {

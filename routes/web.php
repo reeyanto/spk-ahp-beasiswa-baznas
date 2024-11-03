@@ -28,11 +28,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
     Route::resource('/perbandingan-kriteria', PerbandinganKriteriaController::class)->parameters(['perbandingan-kriteria' => 'perbandingan-kriteria'])->only(['index', 'store']);
     Route::resource('/perbandingan-sub-kriteria', PerbandinganSubKriteriaController::class)->only(['index', 'store']);
     Route::get('/perbandingan-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getPerbandinganSubKriteriaHTML']);
-    
-    
     Route::get('/matriks-perbandingan-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPerbandinganSubKriteriaHTML']);
-    
     Route::get('/matriks-nilai-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksNilaiSubKriteriaHTML']);
+    
+    
     Route::get('/penjumlahan-baris/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPenjumlahanSetiapBarisHTML']);
     Route::get('/rasio-konsistensi/{id}/html', [PerbandinganSubKriteriaController::class, 'getRasioKonsistensiHTML']);
 

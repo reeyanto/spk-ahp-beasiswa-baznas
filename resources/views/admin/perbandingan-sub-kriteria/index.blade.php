@@ -36,6 +36,8 @@
     
     <div id="matriksPerbandinganResult"></div>
     <div id="matriksNilaiSubKriteriaResult"></div>
+
+    
     <div id="penjumlahanBarisResult"></div>
     <div id="rasioKonsistensiResult"></div>
 
@@ -70,11 +72,11 @@
                         });
     
                     // // Load Matriks Nilai Sub Kriteria
-                    // fetch(`matriks-nilai-sub-kriteria/${kriteria_id}/html`)
-                    //     .then(response => response.json())
-                    //     .then(data => {
-                    //         resultDivs.matriksNilai.innerHTML = data.html;
-                    //     });
+                    fetch(`matriks-nilai-sub-kriteria/${kriteria_id}/html`)
+                        .then(response => response.json())
+                        .then(data => {
+                            resultDivs.matriksNilai.innerHTML = data.html;
+                        });
     
                     // // Load Matriks Penjumlahan Setiap Baris
                     // fetch(`penjumlahan-baris/${kriteria_id}/html`)
