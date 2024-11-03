@@ -27,7 +27,17 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
     /** Perhitungan AHP */
     Route::resource('/perbandingan-kriteria', PerbandinganKriteriaController::class)->parameters(['perbandingan-kriteria' => 'perbandingan-kriteria'])->only(['index', 'store']);
     Route::resource('/perbandingan-sub-kriteria', PerbandinganSubKriteriaController::class)->only(['index', 'store']);
-    Route::get('/perbandingan-sub-kriteria/{id}', [PerbandinganSubKriteriaController::class, 'getPerbandinganSubKriteria'])->name('perbandingan-sub-kriteria.get-perbandingan-sub-kriteria');
+    Route::get('/perbandingan-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getPerbandinganSubKriteriaHTML']);
+    
+    
+    Route::get('/matriks-perbandingan-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPerbandinganSubKriteriaHTML']);
+    
+    Route::get('/matriks-nilai-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksNilaiSubKriteriaHTML']);
+    Route::get('/penjumlahan-baris/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPenjumlahanSetiapBarisHTML']);
+    Route::get('/rasio-konsistensi/{id}/html', [PerbandinganSubKriteriaController::class, 'getRasioKonsistensiHTML']);
+
+
+
     Route::get('/password', [UserController::class, 'password'])->name('password.index');
     Route::put('/password', [UserController::class, 'password_update'])->name('password.update');
     Route::get('/logout', [UserController::class, 'logout'])->name('logout');
