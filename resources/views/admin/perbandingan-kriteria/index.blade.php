@@ -15,7 +15,7 @@
                     </p>
                    <form action="{{ route('perbandingan-kriteria.store') }}" method="post" class="mt-3">
                         @csrf
-                        <table class="table table-sm table-striped table-hover">
+                        <table class="table table-sm table-striped table-hover table-bordered">
                             <thead>
                                 <th>Nama Kriteria</th>
                                 <th>Skala Kepentingan</th>
@@ -63,7 +63,7 @@
         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
             <div class="card flex-fill">
                 <div class="card-body">
-                    <table class="table table-sm table-hover table-striped">
+                    <table class="table table-sm table-hover table-striped table-bordered">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -99,7 +99,7 @@
         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
             <div class="card flex-fill">
                 <div class="card-body">
-                    <table class="table table-sm table-hover table-striped">
+                    <table class="table table-sm table-hover table-striped table-bordered">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -134,7 +134,7 @@
         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
             <div class="card flex-fill">
                 <div class="card-body">
-                    <table class="table table-sm table-hover table-striped">
+                    <table class="table table-sm table-hover table-striped table-bordered">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -168,7 +168,7 @@
         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
             <div class="card flex-fill">
                 <div class="card-body">
-                    <table class="table table-sm table-hover table-striped">
+                    <table class="table table-sm table-hover table-striped table-bordered">
                         <thead>
                             <tr>
                                 <th>#</th>
