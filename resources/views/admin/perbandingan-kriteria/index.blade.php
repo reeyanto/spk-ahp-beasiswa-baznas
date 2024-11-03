@@ -192,7 +192,7 @@
                         <h4 class="h4 text-white">Detail: </h4>
                         <ul>
                             @foreach($detail as $label => $nilai)
-                                <li>{{ $label }}: {{ $nilai }}</li>
+                                <li>{{ $label }} = {{ $nilai }}</li>
                             @endforeach
                         </ul>
                     </div>
