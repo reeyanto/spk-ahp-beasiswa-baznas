@@ -86,11 +86,11 @@
                         });
     
                     // // Load Rasio Konsistensi
-                    // fetch(`rasio-konsistensi/${kriteria_id}/html`)
-                    //     .then(response => response.json())
-                    //     .then(data => {
-                    //         resultDivs.rasioKonsistensi.innerHTML = data.html;
-                    //     });
+                    fetch(`rasio-konsistensi/${kriteria_id}/html`)
+                        .then(response => response.json())
+                        .then(data => {
+                            resultDivs.rasioKonsistensi.innerHTML = data.html;
+                        });
                 }
             });
     

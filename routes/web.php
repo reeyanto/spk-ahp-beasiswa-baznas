@@ -31,11 +31,8 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
     Route::get('/matriks-perbandingan-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPerbandinganSubKriteriaHTML']);
     Route::get('/matriks-nilai-sub-kriteria/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksNilaiSubKriteriaHTML']);
     Route::get('/penjumlahan-baris/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPenjumlahanSetiapBarisHTML']);
-    
     Route::get('/rasio-konsistensi/{id}/html', [PerbandinganSubKriteriaController::class, 'getRasioKonsistensiHTML']);
-
-
-
+    
     Route::get('/password', [UserController::class, 'password'])->name('password.index');
     Route::put('/password', [UserController::class, 'password_update'])->name('password.update');
     Route::get('/logout', [UserController::class, 'logout'])->name('logout');

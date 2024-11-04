@@ -195,7 +195,7 @@ class PerbandinganSubKriteriaController extends Controller
     }
 
 
-    
+
     public function getMatriksPenjumlahanSetiapBarisHTML($id)
     {
         // Mengambil data sub_kriteria berdasarkan kriteria_id
@@ -277,8 +277,96 @@ class PerbandinganSubKriteriaController extends Controller
 
     public function getRasioKonsistensiHTML($id)
     {
-        $rasioKonsistensi = $this->calculateConsistencyRatio($id); // Misalnya, ini method untuk rasio konsistensi
-        $html = view('admin.subkriteria.rasio_konsistensi', compact('rasioKonsistensi'))->render();
+        // Mengambil subkriteria dan perbandingan berdasarkan kriteria_id
+        $sub_kriteria = SubKriteria::where('kriteria_id', $id)->get();
+        $perbandingan_sub_kriteria = PerbandinganSubKriteria::where('kriteria_id', $id)->get()
+            ->keyBy(function($item) {
+                return $item->sub_kriteria_id1 . '-' . $item->sub_kriteria_id2;
+            });
+
+        // Menghitung jumlah penjumlahan per baris (matrix sums)
+        $matrix_sums = [];
+        $column_sums = [];
+        foreach ($sub_kriteria as $row) {
+            $row_sum = 0;
+            foreach ($sub_kriteria as $col) {
+                $key = $row->id . '-' . $col->id;
+                $value = $perbandingan_sub_kriteria[$key]->nilai ?? 0;
+                $matrix_sums[$row->id][$col->id] = $value;
+                $column_sums[$col->id] = ($column_sums[$col->id] ?? 0) + $value;
+            }
+        }
+
+        // Menghitung matriks normalisasi dan prioritas per baris
+        $prioritas_per_baris = [];
+        foreach ($sub_kriteria as $row) {
+            $row_priority_sum = 0;
+            foreach ($sub_kriteria as $col) {
+                $normalized_value = $matrix_sums[$row->id][$col->id] / ($column_sums[$col->id] ?: 1);
+                $row_priority_sum += $normalized_value;
+            }
+            $prioritas_per_baris[$row->id] = $row_priority_sum / count($sub_kriteria);
+        }
+
+        // Menghitung jumlah penjumlahan per baris dengan prioritas
+        $jumlah_penjumlahan_per_baris = [];
+        foreach ($sub_kriteria as $row) {
+            $row_sum = 0;
+            foreach ($sub_kriteria as $col) {
+                $row_sum += $matrix_sums[$row->id][$col->id] * $prioritas_per_baris[$col->id];
+            }
+            $jumlah_penjumlahan_per_baris[$row->id] = $row_sum;
+        }
+
+        // Panggil fungsi konsistensi rasio menggunakan data yang sudah dihitung
+        return $this->calculateConsistencyRatio($sub_kriteria, $jumlah_penjumlahan_per_baris, $prioritas_per_baris);
+    }
+
+    private function calculateConsistencyRatio($sub_kriteria, $jumlah_penjumlahan_per_baris, $prioritas_per_baris)
+    {
+        $hasil_perhitungan_konsistensi_rasio = [];
+        $jumlah_hasil = 0;
+
+        foreach ($sub_kriteria as $item) {
+            $nama = $item->nama;  // Ambil nama subkriteria
+            $jumlah = number_format($jumlah_penjumlahan_per_baris[$item->id], 3);
+            $prioritas = number_format($prioritas_per_baris[$item->id], 3);
+            $hasil = number_format($jumlah + $prioritas, 3);
+
+            // Simpan hasil perhitungan dengan nama subkriteria
+            $hasil_perhitungan_konsistensi_rasio[] = [
+                'nama' => $nama,  // Menggunakan nama subkriteria
+                'jumlah' => $jumlah,
+                'prioritas' => $prioritas,
+                'hasil' => $hasil
+            ];
+
+            $jumlah_hasil += $jumlah + $prioritas;
+        }
+
+        $n_sub_kriteria = count($sub_kriteria);
+        $lambda_maks = number_format($jumlah_hasil / $n_sub_kriteria, 3);
+        $ci = number_format(($lambda_maks - $n_sub_kriteria) / ($n_sub_kriteria - 1), 3);
+
+        // Daftar nilai Random Index (RI) untuk menghitung CR
+        $ri = [1 => 0.00, 0.00, 0.58, 0.90, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49, 1.51, 1.48, 1.56, 1.57, 1.59];
+        $cr = number_format($ci / $ri[$n_sub_kriteria], 3);
+
+        // Detail hasil perhitungan
+        $detail = [
+            'N Subkriteria' => $n_sub_kriteria,
+            'Lambda Maks' => $lambda_maks,
+            'CI' => $ci,
+            'CR' => $cr,
+            'Kesimpulan' => ($cr <= 0.1) ? 'KONSISTEN' : 'TIDAK KONSISTEN'
+        ];
+
+        //return ['hasil_perhitungan_konsistensi_rasio' => $hasil_perhitungan_konsistensi_rasio, 'detail' => $detail];
+
+        $html = view('admin.perbandingan-sub-kriteria.rasio_konsistensi', compact(
+            'hasil_perhitungan_konsistensi_rasio', 'detail'
+        ))->render();
+
         return response()->json(['html' => $html]);
     }
 
