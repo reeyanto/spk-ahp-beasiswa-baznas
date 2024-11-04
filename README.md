@@ -1,26 +1,39 @@
+## Aplikasi Penentuan Penerima Beasiswa BAZNAS Kabupaten Pelalawan Menggunakan Metode Analytics Hierarchy Process (AHP)
+AHP merupakan suatu model pendukung keputusan yang dikembangkan oleh Thomas L. Saaty. Model pendukung keputusan ini akan menguraikan masalah multi faktor atau multi kriteria yang kompleks menjadi suatu hirarki, menurut Saaty (1993), hirarki didefinisikan sebagai suatu representasi dari sebuah permasalahan yang kompleks dalam suatu struktur multi-level dimana level pertama adalah tujuan, yang diikuti level faktor, kriteria, sub kriteria, dan seterusnya ke bawah hingga level terakhir dari alternatif. Dengan hirarki, suatu masalah yang kompleks dapat diuraikan ke dalam kelompok-kelompoknya yang kemudian diatur menjadi suatu bentuk hirarki sehingga permasalahan akan tampak lebih terstruktur dan sistematis (Syaifullah, 2010).  
+
+### Hak Cipta  
+Dalam rangka perlindungan ciptaan di bidang ilmu pengetahuan, seni dan sastra berdasarkan Undang-undang Nomor 28 Tahun 2014 tentang Hak Cipta, Aplikasi Penentuan Penerima Beasiswa BAZNAS Kabupaten Pelalawan Menggunakan Metode Analytics Hierarchy Process (AHP) telah didaftarkan pada Kementerian Hukum dan Hak Asasi Manusia.
+
+### Pratinjau:
 ### Halaman Login
 <img width="1440" alt="Screen Shot 2024-10-21 at 12 59 14" src="https://github.com/user-attachments/assets/309f2311-d637-42e4-8880-a431aa822128">
 
 ### Halaman Dashboard
-<img width="1440" alt="Screen Shot 2024-10-21 at 12 59 39" src="https://github.com/user-attachments/assets/1c759d89-ac80-4d15-a5a0-30faafac4376">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 07 42" src="https://github.com/user-attachments/assets/4f639c9b-2a56-4379-8738-68b1a005d5d9">
 
 ### Halaman Kelola Periode
-<img width="1440" alt="Screen Shot 2024-10-21 at 12 59 59" src="https://github.com/user-attachments/assets/bd9fec32-dbb0-4bb0-9a97-60f51745658b">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 07 57" src="https://github.com/user-attachments/assets/8d0584b8-2076-4c16-b1db-fd512f1fef23">
 
 ### Halaman Kelola Kriteria
-<img width="1440" alt="Screen Shot 2024-10-21 at 13 00 32" src="https://github.com/user-attachments/assets/4c3e0782-18de-43b0-a4a8-666feb83636a">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 08 10" src="https://github.com/user-attachments/assets/96618bf4-ca85-471c-a9a1-6118f085a24a">
 
 ### Halaman Kelola Sub Kriteria
-<img width="1440" alt="Screen Shot 2024-10-21 at 13 01 02" src="https://github.com/user-attachments/assets/7b9a18c6-778f-49dd-ab98-4e0366837282">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 08 26" src="https://github.com/user-attachments/assets/bf4a8792-7215-4a5a-89a3-936401be6da0">
 
 ### Halaman Kelola Alternatif
-<img width="1440" alt="Screen Shot 2024-10-21 at 13 01 47" src="https://github.com/user-attachments/assets/213831e0-1128-4289-b63b-3bf576a77abb">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 09 02" src="https://github.com/user-attachments/assets/3b3224f5-3a8f-483f-9ebf-3fcbe7192a7b">
 
 ### Halaman Kriteria Alternatif
-<img width="1440" alt="Screen Shot 2024-10-21 at 13 02 08" src="https://github.com/user-attachments/assets/2dcfa66e-6368-47eb-9629-6f5dd038a12a">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 09 19" src="https://github.com/user-attachments/assets/bb8ef445-6408-4218-bb46-e82169f1ffae">
 
 ### Halaman Perhitungan Perbandingan Kriteria
-<img width="1440" alt="Screen Shot 2024-10-21 at 13 03 08" src="https://github.com/user-attachments/assets/8e0e8607-a6a7-4913-b4e0-0ca5b8b23ac2">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 09 33" src="https://github.com/user-attachments/assets/9acb89fe-edc4-4a23-a1ed-6a2102792451">
+
+### Halaman Perhitungan Perbandingan Sub Kriteria
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 10 11" src="https://github.com/user-attachments/assets/43151049-1a64-4a95-8803-4f6d2f48c437">
+
+### Halaman Hasil Perhitungan
+<img width="1440" alt="Screen Shot 2024-11-04 at 21 37 20" src="https://github.com/user-attachments/assets/af0cc781-4438-4698-968f-d1d2bdbb3beb">
 
 ### Halaman Ubah Password
-<img width="1440" alt="Screen Shot 2024-10-21 at 13 03 38" src="https://github.com/user-attachments/assets/4864a004-40f3-4458-95ef-351e07368374">
+<img width="1440" alt="Screen Shot 2024-11-04 at 20 10 23" src="https://github.com/user-attachments/assets/993bf081-481b-4ca5-a64c-d1056d1aad70">
