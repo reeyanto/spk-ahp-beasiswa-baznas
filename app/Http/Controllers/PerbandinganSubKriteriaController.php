@@ -7,6 +7,7 @@ use App\Models\Kriteria;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\PerbandinganSubKriteria;
+use App\Models\Prioritas;
 use App\Models\SubKriteria;
 
 class PerbandinganSubKriteriaController extends Controller
@@ -306,6 +307,13 @@ class PerbandinganSubKriteriaController extends Controller
                 $row_priority_sum += $normalized_value;
             }
             $prioritas_per_baris[$row->id] = $row_priority_sum / count($sub_kriteria);
+
+            //logger()->info("Prioritas per-baris: ". $prioritas_per_baris[$row->id] . " Sub-kriteria: ". $row->id);
+
+            // simpan ke tabel prioritas
+            Prioritas::updateOrCreate([
+                'sub_kriteria_id' => $row->id
+            ], ['nilai' => $prioritas_per_baris[$row->id]]);
         }
 
         // Menghitung jumlah penjumlahan per baris dengan prioritas

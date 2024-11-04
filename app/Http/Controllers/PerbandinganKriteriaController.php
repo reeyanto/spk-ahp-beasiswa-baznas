@@ -6,6 +6,7 @@ use App\Http\Requests\PerbandinganKriteriaRequest;
 use App\Models\Kriteria;
 use Illuminate\Support\Facades\DB;
 use App\Models\PerbandinganKriteria;
+use App\Models\Prioritas;
 use Illuminate\Http\Request;
 
 class PerbandinganKriteriaController extends Controller
@@ -104,6 +105,13 @@ class PerbandinganKriteriaController extends Controller
             }
             $jumlah_per_baris[$k1->kode] = $jumlah;
             $prioritas_per_baris[$k1->kode] = $jumlah / count($kriteria);
+
+            //logger()->info("Prioritas per-baris: ". $prioritas_per_baris[$k1->kode] . " kriteria: ". $k1->id);
+
+            // simpan ke tabel Prioritas
+            Prioritas::updateOrCreate([
+                'kriteria_id' => $k1->id
+            ], ['nilai' => $prioritas_per_baris[$k1->kode]]);
         }
 
         return ['normalized_matrix' => $normalized_matrix, 'jumlah_per_baris' => $jumlah_per_baris, 'prioritas_per_baris' => $prioritas_per_baris];
