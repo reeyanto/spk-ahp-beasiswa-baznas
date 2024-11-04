@@ -20,7 +20,7 @@
                                     @foreach($rowValues as $value)
                                         <td>{{ $value }}</td>
                                     @endforeach
-                                    <td>{{ $row_totals[$rowName] }}</td>
+                                    <td class="table-primary">{{ $row_totals[$rowName] }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
