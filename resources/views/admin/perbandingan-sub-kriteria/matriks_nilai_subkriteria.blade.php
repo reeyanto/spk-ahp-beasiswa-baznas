@@ -22,9 +22,9 @@
                                     @foreach($rowValues as $value)
                                         <td>{{ $value }}</td>
                                     @endforeach
-                                    <td>{{ $row_sums[$rowName] }}</td>
-                                    <td>{{ $priorities[$rowName] }}</td>
-                                    <td>{{ $priority_sub_criteria[$rowName] }}</td>
+                                    <td class="table-primary">{{ $row_sums[$rowName] }}</td>
+                                    <td class="table-primary">{{ $priorities[$rowName] }}</td>
+                                    <td class="table-primary">{{ $priority_sub_criteria[$rowName] }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

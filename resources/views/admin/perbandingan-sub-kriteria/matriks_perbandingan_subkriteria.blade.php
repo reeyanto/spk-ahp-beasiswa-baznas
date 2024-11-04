@@ -29,36 +29,6 @@
                         </tr>
                     </tbody>
                 </table>
-                
-                
-
-                {{-- <table class="table table-sm table-hover table-striped">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            @foreach ($sub_kriteria as $sk)
-                                <th>{{ $sk->nama }}</th>
-                            @endforeach
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($perbandingan_sub_kriteria as $index => $psk)
-                            <tr>
-                                <th>{{ $psk->nama }}</th>
-                                @foreach ($psk as $k2 => $nilai)
-                                    <td>{{ $nilai }}</td>
-                                @endforeach
-                            </tr>
-                        @endforeach
-                        {{-- 
-                        <tr class="table-primary">
-                            <th>Jumlah</th>
-                            @foreach ($totals as $total)
-                                <th>{{ $total }}</th>
-                            @endforeach
-                        </tr>
-                    </tbody>
-                </table>   --}}
             </div>
         </div>
     </div>

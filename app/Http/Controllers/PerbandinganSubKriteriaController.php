@@ -23,31 +23,6 @@ class PerbandinganSubKriteriaController extends Controller
         ));
     }
 
-    // private function generateMatrixData($sub_kriteria, $perbandingan_sub_kriteria)
-    // {
-    //     $matrix = [];
-    //     $totals = [];
-
-    //     foreach ($sub_kriteria as $sk1) {
-    //         foreach ($sub_kriteria as $sk2) {
-    //             $nilai = $perbandingan_sub_kriteria->first(function ($item) use ($sk1, $sk2) {
-    //                 return $item->kriteria_id1 == $sk1->id && $item->kriteria_id2 == $sk2->id;
-    //             });
-
-    //             $matrix[$sk1->nama][$sk2->nama] = $nilai->nilai ?? 0;
-
-    //             if (is_numeric($matrix[$sk1->nama][$sk2->nama])) {
-    //                 if (!isset($totals[$sk2->nama])) {
-    //                     $totals[$sk2->nama] = 0;
-    //                 }
-    //                 $totals[$sk2->nama] += $matrix[$sk1->nama][$sk2->nama];
-    //             }
-    //         }
-    //     }
-
-    //     return ['matrix' => $matrix, 'totals' => $totals];
-    // }
-
 
     public function store(PerbandinganSubKriteriaRequest $request) 
     {
@@ -215,19 +190,90 @@ class PerbandinganSubKriteriaController extends Controller
             'matrix', 'sub_kriteria', 'column_sums', 'normalized_matrix', 
             'row_sums', 'priorities', 'priority_sub_criteria')
         )->render();
+
+        return response()->json(['html' => $html]);
+    }
+
+
+    
+    public function getMatriksPenjumlahanSetiapBarisHTML($id)
+    {
+        // Mengambil data sub_kriteria berdasarkan kriteria_id
+        $sub_kriteria = SubKriteria::where('kriteria_id', $id)->get();
+
+        // Mengambil data perbandingan_sub_kriteria berdasarkan kriteria_id
+        $perbandingan_sub_kriteria = PerbandinganSubKriteria::where('kriteria_id', $id)->get()
+            ->keyBy(function($item) {
+                return $item->sub_kriteria_id1 . '-' . $item->sub_kriteria_id2;
+            });
+
+        // Membentuk array matriks dengan nama sub_kriteria sebagai header baris dan kolom
+        $matrix = [];
+        foreach ($sub_kriteria as $row) {
+            $matrix[$row->nama] = []; // Nama sebagai baris
+            foreach ($sub_kriteria as $col) {
+                // Mencari nilai berdasarkan kombinasi id sub_kriteria
+                $key = $row->id . '-' . $col->id;
+                $matrix[$row->nama][$col->nama] = $perbandingan_sub_kriteria[$key]->nilai ?? '-';
+            }
+        }
+
+        // Menghitung jumlah per kolom
+        $column_sums = [];
+        foreach ($sub_kriteria as $col) {
+            $sum = 0;
+            foreach ($sub_kriteria as $row) {
+                $sum += $matrix[$row->nama][$col->nama];
+            }
+            $column_sums[$col->nama] = $sum;
+        }
+
+        // Membentuk matriks normalisasi
+        $normalized_matrix = [];
+        $row_sums = [];
+        $priorities = [];
+        foreach ($sub_kriteria as $row) {
+            $normalized_matrix[$row->nama] = [];
+            $row_sum = 0;
+
+            foreach ($sub_kriteria as $col) {
+                $normalized_value = $matrix[$row->nama][$col->nama] / ($column_sums[$col->nama] ?: 1);
+                $normalized_matrix[$row->nama][$col->nama] = number_format($normalized_value, 3);
+                $row_sum += $normalized_value;
+            }
+
+            $row_sums[$row->nama] = number_format($row_sum, 3);
+            $priorities[$row->nama] = number_format($row_sum / count($sub_kriteria), 3);
+        }
+
+        $matrix_sums = [];
+        $row_totals = []; // Array untuk menyimpan nilai X dari setiap baris
+
+        foreach ($sub_kriteria as $row) {
+            $matrix_sums[$row->nama] = []; // Nama sebagai baris
+            $row_total = 0; // Inisialisasi total baris untuk setiap row
+
+            foreach ($sub_kriteria as $col) {
+                // Mencari nilai berdasarkan kombinasi id sub_kriteria
+                $key = $row->id . '-' . $col->id;
+                $value = number_format($perbandingan_sub_kriteria[$key]->nilai, 3) * number_format($priorities[$col->nama], 3);
+                $matrix_sums[$row->nama][$col->nama] = number_format($value, 3) ?? '-';
+
+                // Menambahkan nilai ke total baris
+                $row_total = number_format($row_total, 3) + number_format($value, 3);
+            }
+
+            // Simpan total baris sebagai nilai X untuk setiap baris
+            $row_totals[$row->nama] = number_format($row_total, 3);
+        }
+
+        $html = view('admin.perbandingan-sub-kriteria.matriks_penjumlahan_baris', compact(
+            'sub_kriteria', 'matrix_sums', 'row_totals',
+        ))->render();
         
         return response()->json(['html' => $html]);
     }
 
-
-
-
-    public function getMatriksPenjumlahanSetiapBarisHTML($id)
-    {
-        $penjumlahanBaris = $this->calculateRowSum($id); // Misalnya, ini method untuk penjumlahan setiap baris
-        $html = view('admin.subkriteria.matriks_penjumlahan_baris', compact('penjumlahanBaris'))->render();
-        return response()->json(['html' => $html]);
-    }
 
     public function getRasioKonsistensiHTML($id)
     {
