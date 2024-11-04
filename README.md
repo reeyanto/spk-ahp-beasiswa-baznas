@@ -32,5 +32,8 @@ Dalam rangka perlindungan ciptaan di bidang ilmu pengetahuan, seni dan sastra be
 ### Halaman Perhitungan Perbandingan Sub Kriteria
 <img width="1440" alt="Screen Shot 2024-11-04 at 20 10 11" src="https://github.com/user-attachments/assets/43151049-1a64-4a95-8803-4f6d2f48c437">
 
+### Halaman Hasil Perhitungan
+<img width="1440" alt="Screen Shot 2024-11-04 at 21 37 20" src="https://github.com/user-attachments/assets/af0cc781-4438-4698-968f-d1d2bdbb3beb">
+
 ### Halaman Ubah Password
 <img width="1440" alt="Screen Shot 2024-11-04 at 20 10 23" src="https://github.com/user-attachments/assets/993bf081-481b-4ca5-a64c-d1056d1aad70">
