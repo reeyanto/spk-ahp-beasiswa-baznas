@@ -6,9 +6,10 @@ use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\KriteriaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AlternatifController;
+use App\Http\Controllers\HasilPerhitunganController;
+use App\Http\Controllers\SubKriteriaController;
 use App\Http\Controllers\PerbandinganKriteriaController;
 use App\Http\Controllers\PerbandinganSubKriteriaController;
-use App\Http\Controllers\SubKriteriaController;
 
 Route::group(['middleware' => 'guest'], function() {
     Route::get('/', [UserController::class, 'index'])->name('/');
@@ -33,6 +34,9 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
     Route::get('/penjumlahan-baris/{id}/html', [PerbandinganSubKriteriaController::class, 'getMatriksPenjumlahanSetiapBarisHTML']);
     Route::get('/rasio-konsistensi/{id}/html', [PerbandinganSubKriteriaController::class, 'getRasioKonsistensiHTML']);
     
+    /** Hasil Perhitungan */
+    Route::get('/hasil-perhitungan', [HasilPerhitunganController::class, 'index'])->name('hasil-perhitungan');
+
     Route::get('/password', [UserController::class, 'password'])->name('password.index');
     Route::put('/password', [UserController::class, 'password_update'])->name('password.update');
     Route::get('/logout', [UserController::class, 'logout'])->name('logout');

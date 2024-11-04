@@ -20,4 +20,8 @@ class AlternatifKriteria extends Model
     public function kriteria() {
         return $this->belongsTo(Kriteria::class);
     }
+
+    public function subKriteria() {
+        return $this->belongsTo(SubKriteria::class, 'subkriteria_id');
+    }
 }

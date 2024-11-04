@@ -113,8 +113,8 @@
                         </a>
 					</li>
 
-					<li class="sidebar-item">
-						<a class="sidebar-link" href="ui-cards.html">
+					<li class="sidebar-item {{ Route::is('hasil-perhitungan') ? 'active' : '' }}">
+						<a class="sidebar-link" href="{{ route('hasil-perhitungan') }}">
                             <i class="align-middle" data-feather="pie-chart"></i> <span class="align-middle">Hasil Perhitungan</span>
                         </a>
 					</li>

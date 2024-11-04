@@ -24,4 +24,9 @@ class Kriteria extends Model
     public function perbandingan_kriteria() {
         return $this->hasOne(PerbandinganKriteria::class);
     }
+
+    public function prioritas()
+    {
+        return $this->hasMany(Prioritas::class);
+    }
 }
