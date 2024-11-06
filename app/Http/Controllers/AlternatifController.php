@@ -102,7 +102,7 @@ class AlternatifController extends Controller
         // jika alternatif ini datanya sudah ada, maka tampilkan data2nya ke dalam form (selected)
         $existingAlternatifKriteria = AlternatifKriteria::where('alternatif_id', $alternatif->id)->get();
 
-        return view('admin.alternatif.kriteria', compact('kriteria', 'existingAlternatifKriteria'));
+        return view('admin.alternatif.kriteria', compact('kriteria', 'existingAlternatifKriteria', 'alternatif'));
     }
 
 

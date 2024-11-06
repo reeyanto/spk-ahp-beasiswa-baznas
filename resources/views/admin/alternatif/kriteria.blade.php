@@ -1,7 +1,7 @@
 @extends('admin.template')
 
 @section('content')
-    <h1 class="h3 mb-3">Data Kriteria Alternatif</h1>
+    <h1 class="h3 mb-3">Data Kriteria Alternatif [ <span class="text-warning">{{ $alternatif->nama }}</span> ]</h1>
     <div class="row">
         <div class="col-12 col-lg-12 col-xxl-12 d-flex">
             <div class="card flex-fill">
