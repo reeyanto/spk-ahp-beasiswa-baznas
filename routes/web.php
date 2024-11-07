@@ -36,6 +36,7 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function() {
     
     /** Hasil Perhitungan */
     Route::get('/hasil-perhitungan', [HasilPerhitunganController::class, 'index'])->name('hasil-perhitungan');
+    Route::get('/hasil-perhitungan/periode/{periode_id}', [HasilPerhitunganController::class, 'hasil_perhitungan_per_periode'])->name('hasil-perhitungan-per-periode');
 
     Route::get('/password', [UserController::class, 'password'])->name('password.index');
     Route::put('/password', [UserController::class, 'password_update'])->name('password.update');
