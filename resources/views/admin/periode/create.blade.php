@@ -15,7 +15,7 @@
                         @csrf
                         <div class="mb-3">
                             <label for="Nama Periode" class="form-label">Nama Periode <span class="text text-danger">*</span></label>
-                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Priode" value="{{ old('nama') }}" />
+                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Priode" value="{{ old('nama') }}" autocomplete="off" />
                             @error('nama')
                                 <span class="text text-danger">{{ $message }}</span>
                             @enderror

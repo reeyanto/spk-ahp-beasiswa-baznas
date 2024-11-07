@@ -27,7 +27,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="Nama Lengkap" class="form-label">Nama Lengkap <span class="text text-danger">*</span></label>
-                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Lengkap" value="{{ old('nama', $alternatif->nama) }}" />
+                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Lengkap" value="{{ old('nama', $alternatif->nama) }}" autocomplete="off" />
                             @error('nama')
                                 <span class="text text-danger">{{ $message }}</span>
                             @enderror
@@ -51,7 +51,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="HP" class="form-label">HP <span class="text text-danger">*</span></label>
-                            <input type="text" name="hp" class="form-control @error('hp') is-invalid @enderror" placeholder="Masukkan Nomor HP" value="{{ old('hp', $alternatif->hp) }}" />
+                            <input type="text" name="hp" class="form-control @error('hp') is-invalid @enderror" placeholder="Masukkan Nomor HP" value="{{ old('hp', $alternatif->hp) }}" autocomplete="off" />
                             @error('hp')
                                 <span class="text text-danger">{{ $message }}</span>
                             @enderror

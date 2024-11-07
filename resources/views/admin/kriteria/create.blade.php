@@ -15,14 +15,14 @@
                         @csrf
                         <div class="mb-3">
                             <label for="Kode Kriteria" class="form-label">Kode Kriteria <span class="text text-danger">*</span></label>
-                            <input type="text" name="kode" class="form-control @error('kode') is-invalid @enderror" placeholder="Masukkan Kode Kriteria" value="{{ old('kode') }}" />
+                            <input type="text" name="kode" class="form-control @error('kode') is-invalid @enderror" placeholder="Masukkan Kode Kriteria" value="{{ old('kode') }}" autocomplete="off" />
                             @error('kode')
                                 <span class="text text-danger">{{ $message }}</span>
                             @enderror
                         </div>
                         <div class="mb-3">
                             <label for="Nama Kriteria" class="form-label">Nama Kriteria <span class="text text-danger">*</span></label>
-                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Kriteria" value="{{ old('nama') }}" />
+                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror" placeholder="Masukkan Nama Kriteria" value="{{ old('nama') }}" autocomplete="off" />
                             @error('nama')
                                 <span class="text text-danger">{{ $message }}</span>
                             @enderror
